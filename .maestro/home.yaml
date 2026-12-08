@@ -1,0 +1,60 @@
+appId: com.blockflow.game
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: home-screen
+- assertVisible: 'BlockFlow'
+- assertVisible:
+    id: home-best-score
+    text: '0'
+- assertVisible:
+    id: home-total-games
+    text: '0'
+- assertNotVisible:
+    id: home-continue-button
+- assertVisible:
+    id: home-new-game-button
+- assertVisible:
+    id: home-how-to-play-button
+
+- tapOn:
+    id: home-how-to-play-button
+- assertVisible:
+    id: how-to-play-modal
+- assertVisible: 'How to Play'
+- assertVisible: 'Blocks cannot be rotated or flipped.'
+- back
+- assertNotVisible:
+    id: how-to-play-modal
+
+- tapOn:
+    id: home-how-to-play-button
+- assertVisible:
+    id: how-to-play-modal
+- tapOn:
+    id: how-to-play-close-button
+- assertNotVisible:
+    id: how-to-play-modal
+
+- tapOn:
+    id: home-new-game-button
+- assertVisible:
+    id: game-screen
+- assertVisible:
+    id: game-board
+- assertVisible:
+    id: game-score
+    text: '0'
+- assertVisible:
+    id: game-pause-button
+- assertVisible:
+    id: game-cell-0-0
+- assertVisible:
+    id: game-cell-9-9
+- assertVisible:
+    id: game-piece-slot-0
+- assertVisible:
+    id: game-piece-slot-1
+- assertVisible:
+    id: game-piece-slot-2

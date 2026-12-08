@@ -1,0 +1,60 @@
+appId: com.blockflow.game
+---
+# First launch: no active saved game, zero stats
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: home-screen
+- assertVisible:
+    id: home-best-score
+    text: '0'
+- assertVisible:
+    id: home-total-games
+    text: '0'
+- assertNotVisible:
+    id: home-continue-button
+
+# Start new game and place a block
+- tapOn:
+    id: home-new-game-button
+- assertVisible:
+    id: game-screen
+- tapOn:
+    id: game-piece-slot-0
+- tapOn:
+    id: game-cell-5-5
+- assertVisible:
+    id: game-score
+    text: '[1-9][0-9]*'
+
+# Return Home and resume unfinished game
+- tapOn:
+    id: game-pause-button
+- tapOn:
+    id: game-home-button
+- assertVisible:
+    id: home-screen
+- assertVisible:
+    id: home-continue-button
+- tapOn:
+    id: home-continue-button
+- assertVisible:
+    id: game-screen
+- assertVisible:
+    id: game-score
+    text: '[1-9][0-9]*'
+
+# Terminate and reopen app: unfinished session must be restored from SQLite
+- stopApp
+- launchApp
+- assertVisible:
+    id: home-screen
+- assertVisible:
+    id: home-continue-button
+- tapOn:
+    id: home-continue-button
+- assertVisible:
+    id: game-screen
+- assertVisible:
+    id: game-score
+    text: '[1-9][0-9]*'

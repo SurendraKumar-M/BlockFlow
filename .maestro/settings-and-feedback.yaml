@@ -1,0 +1,61 @@
+appId: com.blockflow.game
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: home-screen
+- assertVisible:
+    id: home-sound-toggle
+- assertVisible: 'Sound.*ON'
+- assertVisible:
+    id: home-haptics-toggle
+- assertVisible: 'Haptics.*ON'
+
+# Toggle Sound and Haptics OFF on Home
+- tapOn:
+    id: home-sound-toggle
+- tapOn:
+    id: home-haptics-toggle
+- assertVisible: 'Sound.*OFF'
+- assertVisible: 'Haptics.*OFF'
+
+# Restart app and verify persisted settings
+- stopApp
+- launchApp
+- assertVisible:
+    id: home-screen
+- assertVisible: 'Sound.*OFF'
+- assertVisible: 'Haptics.*OFF'
+
+# Start game, toggle Sound ON inside Pause modal, and verify across Home
+- tapOn:
+    id: home-new-game-button
+- assertVisible:
+    id: game-screen
+- tapOn:
+    id: game-piece-slot-0
+- tapOn:
+    id: game-cell-5-5
+- assertVisible:
+    id: game-score
+    text: '[1-9][0-9]*'
+- tapOn:
+    id: game-pause-button
+- assertVisible:
+    id: game-pause-modal
+- assertVisible:
+    id: pause-sound-toggle
+- tapOn:
+    id: pause-sound-toggle
+- tapOn:
+    id: game-resume-button
+- assertNotVisible:
+    id: game-pause-modal
+- tapOn:
+    id: game-pause-button
+- tapOn:
+    id: game-home-button
+- assertVisible:
+    id: home-screen
+- assertVisible: 'Sound.*ON'
+- assertVisible: 'Haptics.*OFF'

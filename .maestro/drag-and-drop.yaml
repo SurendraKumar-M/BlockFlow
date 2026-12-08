@@ -1,0 +1,48 @@
+appId: com.blockflow.game
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: home-new-game-button
+- assertVisible:
+    id: game-screen
+- assertVisible:
+    id: game-score
+    text: '0'
+
+# Primary drag-and-drop placement from tray slot 0 onto the center of the board
+- swipe:
+    from:
+      id: game-piece-slot-0
+    to:
+      id: game-cell-6-4
+    duration: 900
+- assertVisible:
+    id: game-message
+- assertVisible: '\+[0-9]+'
+- assertVisible:
+    id: game-score
+    text: '[1-9][0-9]*'
+
+# Verify dragged placement persists across cold restart
+- stopApp
+- launchApp
+- assertVisible:
+    id: home-continue-button
+- tapOn:
+    id: home-continue-button
+- assertVisible:
+    id: game-screen
+- assertVisible:
+    id: game-score
+    text: '[1-9][0-9]*'
+
+# Dragging within/back onto the tray cancels cleanly without consuming the piece
+- swipe:
+    from:
+      id: game-piece-slot-1
+    to:
+      id: game-piece-slot-2
+    duration: 700
+- assertVisible:
+    id: game-piece-slot-1

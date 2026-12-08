@@ -1,0 +1,19 @@
+appId: com.blockflow.game
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: home-new-game-button
+- assertVisible:
+    id: game-screen
+- back
+- assertVisible:
+    id: home-screen
+- assertVisible:
+    id: home-continue-button
+- tapOn:
+    id: home-continue-button
+- assertVisible:
+    id: game-screen
+- assertVisible:
+    id: game-board
